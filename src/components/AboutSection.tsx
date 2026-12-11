@@ -41,8 +41,8 @@ export function AboutSection() {
             </p>
           </div>
           <Stats
-            className="mt-10 border-t border-ink/20 pt-9 text-ink/80"
-            valueClassName="mb-2 text-6xl text-ink lg:text-7xl"
+            className="mt-10 gap-5 border-t border-ink/20 pt-9 text-ink/80 max-sm:[&_dt]:max-w-[8rem] sm:gap-12 lg:gap-7 xl:gap-14"
+            valueClassName="mb-2 text-4xl text-ink sm:text-6xl lg:text-[3.5rem] xl:text-7xl"
           />
         </div>
       </div>

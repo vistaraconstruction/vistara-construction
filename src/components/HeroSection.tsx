@@ -38,7 +38,10 @@ export function HeroSection() {
             Explore Our Work
           </a>
         </div>
-        <Stats className="mt-9 text-white/80 max-sm:[&_dt]:max-w-[6rem] lg:mt-14" valueClassName="mb-1.5 text-4xl text-gold-light" />
+        <Stats
+          className="mt-9 gap-5 text-white/80 max-sm:[&_dt]:max-w-[8rem] sm:gap-14 lg:mt-14"
+          valueClassName="mb-1.5 text-4xl text-gold-light"
+        />
       </div>
     </section>
   );

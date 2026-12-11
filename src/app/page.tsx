@@ -17,7 +17,7 @@ const structuredData = {
   url: siteUrl,
   logo: `${siteUrl}/images/vistara-logo.png`,
   image: `${siteUrl}/images/projects/night-elevation.jpg`,
-  telephone: "+917000635926",
+  telephone: "+917746859339",
   email: site.email,
   address: {
     "@type": "PostalAddress",

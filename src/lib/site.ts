@@ -5,10 +5,10 @@ export const site = {
   tagline: "You Dream It. We Build It.",
   description:
     "Vistara Construction & Real Estate is an Indore-based firm for residential and commercial construction, property purchase and property selling.",
-  phoneDisplay: "07000635926",
-  phoneHref: "tel:+917000635926",
+  phoneDisplay: "7746859339",
+  phoneHref: "tel:+917746859339",
   email: "Vistaraconstruction.info@gmail.com",
-  whatsapp: "https://wa.me/917000635926",
+  whatsapp: "https://wa.me/917746859339",
   instagram: "https://www.instagram.com/vistara.construction?knvt=MTZtOWlicG5pdWhwOQ==",
   instagramHandle: "@vistara.construction",
   directions: "https://maps.app.goo.gl/x439GLQ5Hf2nwryb8",
@@ -26,8 +26,9 @@ export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
 )}&z=15&output=embed`;
 
 export const stats = [
-  { value: "5+", label: "Years of Experience" },
-  { value: "30+", label: "Projects Delivered" },
+  { value: "5+", label: "Years of\nExperience" },
+  { value: "30+", label: "Projects\nDelivered" },
+  { value: "75+", label: "Families\nDreams Turned\nInto Reality" },
 ] as const;
 
 export const navLinks = [
