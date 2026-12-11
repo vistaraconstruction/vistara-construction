@@ -21,7 +21,7 @@ function escapeHtml(value: string) {
 function isSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
   if (!origin) return false;
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host"))?.split(",")[0].trim();
   try {
     return new URL(origin).host === host;
   } catch {
@@ -50,8 +50,13 @@ export async function POST(request: Request) {
     return fail(400, "Check the highlighted fields and try again.", parsed.error.flatten().fieldErrors);
   }
 
-  const { name, requirement, website, elapsed, submissionId } = parsed.data;
-  const phone = normalisePhone(parsed.data.phone)!;
+  const { name, phone: rawPhone, requirement, website, elapsed, submissionId } = parsed.data;
+  const phone = normalisePhone(rawPhone);
+  if (!phone) {
+    return fail(400, "Check the highlighted fields and try again.", {
+      phone: ["Enter a 10-digit mobile number, or add your country code."],
+    });
+  }
 
   if (website !== "" || elapsed < MIN_FILL_TIME_MS) {
     return fail(400, `Your enquiry was not sent because it looked automated. Try again, or call ${site.phoneDisplay}.`);
@@ -62,7 +67,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true, duplicate: true });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     console.error("[enquiry] RESEND_API_KEY is not set, so no email was sent.");
     return fail(503, `Your enquiry was not sent because online enquiries are unavailable. ${callUs}`);
@@ -77,8 +82,8 @@ export async function POST(request: Request) {
   try {
     const { error } = await new Resend(apiKey).emails.send(
       {
-        from: process.env.ENQUIRY_FROM_EMAIL || "Vistara Website <onboarding@resend.dev>",
-        to: process.env.ENQUIRY_TO_EMAIL || site.email,
+        from: process.env.ENQUIRY_FROM_EMAIL?.trim() || "Vistara Website <onboarding@resend.dev>",
+        to: process.env.ENQUIRY_TO_EMAIL?.trim() || site.email,
         subject: `New enquiry: ${requirement} (${name})`,
         text: ["New website enquiry", "", ...rows.map(([label, value]) => `${label}: ${value}`)].join("\n"),
         html: `<div style="font-family:Arial,sans-serif;max-width:520px;color:#050505">

@@ -90,7 +90,10 @@ export function ContactForm() {
         submission.current = { id: "", details: "" };
         setStatus({ state: "sent", duplicate: data.duplicate === true });
       } else {
-        setStatus({ state: "error", message: data.message });
+        setStatus({
+          state: "error",
+          message: data.message || `Could not send your enquiry. Please try again, or call ${site.phoneDisplay}.`,
+        });
         if (data.fieldErrors) showErrors(data.fieldErrors);
       }
     } catch {
