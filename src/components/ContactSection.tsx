@@ -20,9 +20,17 @@ export function ContactSection() {
           <address className="mt-9 space-y-5 not-italic">
             <p className={row}>
               <Phone className={icon} aria-hidden />
-              <a href={site.phoneHref} className={link}>
-                {site.phoneDisplay}
-              </a>
+              <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <a href={site.phoneHref} className={link}>
+                  {site.phoneDisplay}
+                </a>
+                <span aria-hidden className="text-ink/40">
+                  /
+                </span>
+                <a href={site.secondaryPhoneHref} className={link}>
+                  {site.secondaryPhoneDisplay}
+                </a>
+              </span>
             </p>
             <p className={row}>
               <Mail className={icon} aria-hidden />

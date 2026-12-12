@@ -44,10 +44,17 @@ export function Footer() {
           <div>
             <h2 className={heading}>Contact</h2>
             <address className="mt-3 not-italic">
-              <a href={site.phoneHref} className={link}>
-                {site.phoneDisplay}
-              </a>
-              <br />
+              <span className="flex flex-wrap items-center gap-x-2">
+                <a href={site.phoneHref} className={link}>
+                  {site.phoneDisplay}
+                </a>
+                <span aria-hidden className="text-white/40">
+                  /
+                </span>
+                <a href={site.secondaryPhoneHref} className={link}>
+                  {site.secondaryPhoneDisplay}
+                </a>
+              </span>
               <a href={`mailto:${site.email}`} className={`${link} [overflow-wrap:anywhere]`}>
                 {site.email}
               </a>

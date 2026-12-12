@@ -7,6 +7,8 @@ export const site = {
     "Vistara Construction & Real Estate is an Indore-based firm for residential and commercial construction, property purchase and property selling.",
   phoneDisplay: "7746859339",
   phoneHref: "tel:+917746859339",
+  secondaryPhoneDisplay: "8349262055",
+  secondaryPhoneHref: "tel:8349262055",
   email: "Vistaraconstruction.info@gmail.com",
   whatsapp: "https://wa.me/917746859339",
   instagram: "https://www.instagram.com/vistara.construction?knvt=MTZtOWlicG5pdWhwOQ==",
